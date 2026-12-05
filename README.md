@@ -52,7 +52,7 @@ Mooblooms never spawn on their own; the moobloom is a cow variant this mod adds,
 
 Each cast spends one charge and one durability, with a second's wait before the next. The bar above the durability bar shows the charge left, in the imbuement's colour. The tooltip lists what a cast gives, with the durations it actually gives.
 
-The staff is also a blunt weapon, a stone sword's blow at an axe's pace. It is repaired with resin clumps.
+The staff is also a blunt weapon, a wooden sword's blow at an axe's pace. It is repaired with resin clumps.
 
 ### Who it may touch
 
