@@ -3,7 +3,7 @@
 	"id": "pale-staff-justfatlard",
 	"version": "${version}",
 	"name": "Pale Staff",
-	"description": "A staff from the pale garden, imbued at the crafting table",
+	"description": "A staff from the pale garden that casts what you craft into it, from potions to lightning",
 	"authors": [
 		"justfatlard"
 	],
