@@ -4,6 +4,9 @@
 		"Craft it with what brews a potion, a fire charge or a golden dandelion, then cast: what it carries goes to whatever it points at, or to you when you sneak."
 	],
 	"versions": {
+		"1.0.7": [
+			"A mod menu icon: the whole pale oak staff on a dusky pale garden night, firing one growing stream of swiftness particles from its blue-gemmed socket into a creeper's face."
+		],
 		"1.0.6": [
 			"Describes itself in one short line of what it adds."
 		],
