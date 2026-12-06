@@ -4,6 +4,12 @@
 		"Craft it with what brews a potion, a fire charge or a golden dandelion, then cast: what it carries goes to whatever it points at, or to you when you sneak."
 	],
 	"versions": {
+		"1.0.8": [
+			"Describes itself by what it casts, not only where it comes from.",
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
+			"A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them."
+		],
 		"1.0.7": [
 			"A mod menu icon: the whole pale oak staff on a dusky pale garden night, firing one growing stream of swiftness particles from its blue-gemmed socket into a creeper's face."
 		],
