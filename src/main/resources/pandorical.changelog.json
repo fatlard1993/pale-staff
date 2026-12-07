@@ -4,6 +4,9 @@
 		"Craft it with what brews a potion, a fire charge or a golden dandelion, then cast: what it carries goes to whatever it points at, or to you when you sneak."
 	],
 	"versions": {
+		"1.0.9": [
+			"The demo's guide is The Pale One as a creaking, where npcd is installed."
+		],
 		"1.0.8": [
 			"Describes itself by what it casts, not only where it comes from.",
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
