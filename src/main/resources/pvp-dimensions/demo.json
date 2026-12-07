@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "The Pale One", "disguise": "minecraft:creaking" },
     "name": "Pale Staff",
     "icon": "pale-staff-justfatlard:pale_staff",
     "about": [
