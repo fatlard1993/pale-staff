@@ -10,7 +10,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.api.Trust;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -56,6 +57,18 @@ import java.util.Optional;
  * </ul>
  */
 public final class Casting {
+	/**
+	 * The staff's own voices, composed on a Pandorical client from the game's amethyst, stone and
+	 * air (assets/.../composed/): a cast's chime and whoosh, and an echo shard's deep ringing boom.
+	 * An evoker's spell or a warden's sonic boom would tell anyone in earshot one of those was near.
+	 */
+	static final SoundEvent CAST = composed("cast");
+	static final SoundEvent BOOM = composed("boom");
+
+	private static SoundEvent composed(String name) {
+		return SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(PaleStaff.MOD_ID, name));
+	}
+
 	public static final double RANGE = 24;
 	private static final int BASE_COOLDOWN = 20;
 	private static final int QUICK_CHARGE_PER_LEVEL = 5;
@@ -85,11 +98,10 @@ public final class Casting {
 		}
 
 		if (payload.spell() == Spell.BOOM) {
-			level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.WARDEN_SONIC_BOOM,
-				SoundSource.PLAYERS, 3, 1);
+			level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), BOOM, SoundSource.PLAYERS, 3, 1);
 		} else {
-			level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.EVOKER_CAST_SPELL,
-				SoundSource.PLAYERS, 0.7F, 1.4F + level.getRandom().nextFloat() * 0.2F);
+			level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), CAST,
+				SoundSource.PLAYERS, 1, 0.95F + level.getRandom().nextFloat() * 0.1F);
 		}
 
 		if (atSelf) {

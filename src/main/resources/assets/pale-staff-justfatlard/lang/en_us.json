@@ -17,5 +17,7 @@
 	"item.pale-staff-justfatlard.pale_staff.spell.gust": "Gust: a wind charge's burst where it strikes",
 	"item.pale-staff-justfatlard.pale_staff.spell.boom": "Sonic Boom: the warden's, through armor and walls",
 	"item.pale-staff-justfatlard.pale_staff.spell.storm": "Storm: lightning where it strikes",
-	"item.pale-staff-justfatlard.pale_staff.spell.blink": "Blink: you go where it lands, or trade places"
+	"item.pale-staff-justfatlard.pale_staff.spell.blink": "Blink: you go where it lands, or trade places",
+	"subtitles.pale-staff-justfatlard.cast": "Pale staff casts",
+	"subtitles.pale-staff-justfatlard.boom": "Pale staff booms"
 }

@@ -1,0 +1,25 @@
+{
+  "sound": "minecraft:block.amethyst_block.chime",
+  "volume": 0.8,
+  "pitch": [1.3, 1.5],
+  "release": 0.4,
+  "layers": [
+    { "sound": "minecraft:block.amethyst_block.chime" },
+    { "sound": "minecraft:block.amethyst_cluster.place", "volume": 0.6, "pitch": 1.6, "delay": 1 },
+    {
+      "sound": "minecraft:item.elytra.flying",
+      "volume": 0.7,
+      "pitch": 1.8,
+      "start": 0.8,
+      "length": 0.35,
+      "attack": 0.05,
+      "release": 0.25,
+      "treble": 0.5
+    }
+  ],
+  "pattern": [
+    { "delay": 0 },
+    { "delay": 3, "pitch": 1.26, "volume": 0.55 }
+  ],
+  "subtitle": "subtitles.pale-staff-justfatlard.cast"
+}

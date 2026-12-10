@@ -1,0 +1,28 @@
+{
+  "sound": "minecraft:block.heavy_core.place",
+  "volume": 1.0,
+  "pitch": [0.45, 0.52],
+  "release": 0.7,
+  "treble": 0.3,
+  "layers": [
+    { "sound": "minecraft:block.heavy_core.place" },
+    { "sound": "minecraft:block.deepslate.fall", "volume": 0.9, "pitch": 0.6, "treble": 0.15 },
+    { "sound": "minecraft:block.amethyst_block.resonate", "volume": 0.8, "pitch": 0.5, "delay": 1 },
+    {
+      "sound": "minecraft:item.elytra.flying",
+      "volume": 1.0,
+      "pitch": 0.7,
+      "start": 1.0,
+      "length": 0.5,
+      "attack": 0.02,
+      "release": 0.4,
+      "treble": 0.4
+    }
+  ],
+  "pattern": [
+    { "delay": 0 },
+    { "delay": 5, "pitch": 0.96, "volume": 0.4 },
+    { "delay": 10, "pitch": 0.92, "volume": 0.18 }
+  ],
+  "subtitle": "subtitles.pale-staff-justfatlard.boom"
+}

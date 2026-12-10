@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
@@ -109,7 +108,7 @@ public final class Trap {
 				Vec3 away = entity.position().subtract(cloud.position()).multiply(1, 0, 1);
 				Boom.strike(level, owner != null ? owner : cloud, entity, away.lengthSqr() < 1.0E-4 ? new Vec3(0, 1, 0) : away, potency);
 				level.sendParticles(ParticleTypes.SONIC_BOOM, entity.getX(), entity.getY(0.5), entity.getZ(), 1, 0, 0, 0, 0);
-				level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 2, 1);
+				level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), Casting.BOOM, SoundSource.PLAYERS, 2, 1);
 			}
 			case STORM -> Storm.strike(level, owner, entity.position(), potency);
 			case BLINK -> {
