@@ -4,6 +4,9 @@
 		"Craft it with what brews a potion, a fire charge or a golden dandelion, then cast: what it carries goes to whatever it points at, or to you when you sneak."
 	],
 	"versions": {
+		"1.0.11": [
+			"The staff casts with an amethyst chime and a whoosh, and a sonic boom lands with a deep ringing thud and its echo, for a Pandorical player, in place of an evoker's spell and a warden's boom."
+		],
 		"1.0.10": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
 		],
