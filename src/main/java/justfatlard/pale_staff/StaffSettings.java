@@ -25,6 +25,7 @@ public final class StaffSettings {
 				config.save();
 			});
 		group.number("chargesPerIngredient", "Casts per ingredient", 1, 16, 1, config.chargesPerIngredient)
+			.describe("How many casts one brewing ingredient loads into a staff")
 			.backedBy(player -> config.chargesPerIngredient, (player, charges) -> {
 				config.chargesPerIngredient = charges;
 				config.save();
