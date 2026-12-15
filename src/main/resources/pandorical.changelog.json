@@ -1,8 +1,9 @@
 {
 	"overview": [
-		"A staff of pale oak, found on the creaking and, very rarely, in the leaves of a pale garden.",
-		"Craft it with what brews a potion, a fire charge or a golden dandelion, then cast: what it carries goes to whatever it points at, or to you when you sneak."
+		"A staff that casts what you craft into it: a potion's effect, fire, lightning, a wind burst, a warden's boom, or flowers that turn monsters into baby animals.",
+		"Found on the creaking, and very rarely in pale garden leaves."
 	],
+	"group": "Tools and gear",
 	"versions": {
 		"1.0.11": [
 			"The staff casts with an amethyst chime and a whoosh, and a sonic boom lands with a deep ringing thud and its echo, for a Pandorical player, in place of an evoker's spell and a warden's boom."

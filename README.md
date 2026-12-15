@@ -6,7 +6,7 @@ A staff of pale oak, found where the creaking lives. Craft it with what brews a 
 
 ![A moobloom and its calf among flowers a golden dandelion bolt brought up, with five staffs in the hotbar: a golden dandelion in the socket, an empty socket, sugar, a fire charge, and blaze powder, each with its charge bar](bloom.png)
 
-## Finding one
+## Finding One
 
 - **The creaking.** One in twenty creakings drops a staff when a player kills it, and for a creaking bound to a heart, breaking the heart is the kill. Looting on what breaks the heart adds two in a hundred per level.
 - **Pale oak leaves.** One in 2500, from leaves that come down inside a pale garden, broken or decayed. Pale oak grown anywhere else never drops one.
@@ -40,8 +40,8 @@ The socket on the staff's head shows what it carries: the sugar, the blaze powde
 Everything a golden dandelion bolt makes is a baby, and kept one, the way a golden dandelion keeps a baby from growing up. Use a golden dandelion on one by hand to let it grow, as with any other.
 
 - A cow or a mooshroom it strikes becomes a **moobloom**, a buttercup-yellow cow.
-- A hostile mob it strikes has a one-in-four chance (more with Potency) to become a random gentle creature from `#pale-staff-justfatlard:bloom_creatures`. Bosses and wardens, in `#pale-staff-justfatlard:bloom_immune`, never do.
-- Where it meets the ground, flowers from `#pale-staff-justfatlard:bloom_flowers` come up on anything a flower grows on, in a small circle.
+- A hostile mob it strikes has a one-in-four chance (more with Potency) to become a random gentle creature. Bosses and wardens never do.
+- Where it meets the ground, flowers come up on anything a flower grows on, in a small circle.
 
 Mooblooms never spawn on their own; the moobloom is a cow variant this mod adds, so it breeds, milks and leads like any cow.
 
@@ -54,7 +54,7 @@ Each cast spends one charge and one durability, with a second's wait before the 
 
 The staff is also a blunt weapon, a wooden sword's blow at an axe's pace. It is repaired with resin clumps.
 
-### Who it may touch
+### Who It May Touch
 
 The staff answers to what ops have trusted its caster with on Pandorical's trust page. Flame and Storm need fire; a fire staff will not cast for someone without it. Harm lands only where the caster may do harm by hand: another player as PvP allows, both ways round, and somebody else's pet, a villager or a named creature only with that trust. A harmful effect skips them and a helpful one still lands. Flame also sets fire only where the caster could build. A Sonic Boom or Storm trap whose caster is offline goes off on monsters alone.
 
@@ -87,7 +87,9 @@ With Lingering, a Gust, Sonic Boom or Storm bolt leaves a trap where it lands: a
 
 A Blink with Lingering leaves a gate of portal mist where you arrive instead: anything that follows you through it is sent back to where you set out.
 
-## Settings
+## For server owners
+
+### Settings
 
 On the Pale Staff page of Pandorical's settings, for ops, and in `config/pale-staff.json`, which is written on first run. A change on the page is saved to the file at once and takes hold at once, except the two drop chances, which take hold at the next `/reload`. A change to the file needs a server restart.
 
@@ -101,14 +103,16 @@ On the Pale Staff page of Pandorical's settings, for ops, and in `config/pale-st
 | A cast's share of its potion, percent | `castShareOfPotion` | 25 (`0.25`) | Of a potion's duration, per cast of its brewing ingredient. A staff keeps the share it was imbued with |
 | Bloom turns a hostile mob, percent | `bloomConversionChance` | 25 (`0.25`) | Potency adds 15 per level |
 
-## Pandorical
+Bloom reads three tags, so a datapack can change them: `#pale-staff-justfatlard:bloom_creatures` is what a hostile mob may become, `#pale-staff-justfatlard:bloom_immune` is what it never touches (bosses and wardens), and `#pale-staff-justfatlard:bloom_flowers` is what comes up where it meets the ground.
+
+### Pandorical
 
 Pale Staff runs on the server, and Pandorical is required: it delivers the staff, its sockets and charge bar, the moobloom's coat and the names to every client that joins. Everything else is the game's own: the tooltip's effects, the bolt's particles, the clouds and the lightning.
 
-## Development
+### Development
 
 Installing, building, the art and the tests are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
