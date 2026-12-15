@@ -9,28 +9,21 @@
 			"The staff casts with an amethyst chime and a whoosh, and a sonic boom lands with a deep ringing thud and its echo, for a Pandorical player, in place of an evoker's spell and a warden's boom."
 		],
 		"1.0.10": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.0.9": [
 			"The demo's guide is The Pale One as a creaking, where npcd is installed."
 		],
 		"1.0.8": [
 			"Describes itself by what it casts, not only where it comes from.",
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
 			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
 			"A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them."
 		],
 		"1.0.7": [
 			"A mod menu icon: the whole pale oak staff on a dusky pale garden night, firing one growing stream of swiftness particles from its blue-gemmed socket into a creeper's face."
 		],
-		"1.0.6": [
-			"Describes itself in one short line of what it adds."
-		],
 		"1.0.5": [
 			"A demo to play in PvP Dimensions' onboarding."
-		],
-		"1.0.4": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"1.0.3": [
 			"With Crosshair Corsair, the staff aims with the ranged crosshair rather than the melee one."
