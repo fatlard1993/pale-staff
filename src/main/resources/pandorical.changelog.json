@@ -12,14 +12,14 @@
 			"Runs on Minecraft 26.4."
 		],
 		"1.0.9": [
-			"The demo's guide is The Pale One as a creaking, where npcd is installed."
+			"The Pale One, a creaking, meets you in its demo."
 		],
 		"1.0.8": [
 			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
 			"A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them."
 		],
 		"1.0.5": [
-			"A demo to play in PvP Dimensions' onboarding."
+			"A short demo to play, from Play demo on its page in the mod menu."
 		],
 		"1.0.3": [
 			"With Crosshair Corsair, the staff aims with the ranged crosshair rather than the melee one."
