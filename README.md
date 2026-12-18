@@ -4,7 +4,7 @@
 
 A staff of pale oak, found where the creaking lives. Craft it with what brews a potion, sugar or blaze powder or a ghast tear, and it carries that potion's effect; point it and use it, and whatever it points at gets it. A fire charge makes it burn, a golden dandelion makes it bloom, and a wind charge, an echo shard, a heart of the sea or an ender pearl each make it something else again.
 
-![A moobloom and its calf among flowers a golden dandelion bolt brought up, with five staffs in the hotbar: a golden dandelion in the socket, an empty socket, sugar, a fire charge, and blaze powder, each with its charge bar](bloom.png)
+![A moobloom and its calf among flowers a golden dandelion bolt brought up, with five staffs in the hotbar: a golden dandelion in the socket, an empty socket, sugar, a fire charge, and blaze powder, each with its charge bar](screenshots/bloom.jpg)
 
 ## Finding one
 
