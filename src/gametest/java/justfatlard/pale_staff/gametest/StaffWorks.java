@@ -20,6 +20,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -50,7 +51,7 @@ import java.util.List;
 /**
  * The staff does what the readme says: brewing ingredients imbue it and potions do not, a cast lands
  * on what it is aimed at and spends a charge, Splash catches the neighbours, a fire charge lights
- * the ground and will not be cast on oneself, a golden dandelion makes baby mooblooms, gentles a
+ * the ground, melts ice and will not be cast on oneself, a golden dandelion makes baby mooblooms, gentles a
  * zombie and flowers the ground, a wind charge blows a cow away and jumps the caster, an echo
  * shard booms a zombie through a wall, and with Lingering each leaves a trap that springs on what
  * walks in and spares its caster; a heart of the sea calls lightning, an ender pearl blinks the
@@ -197,6 +198,16 @@ public final class StaffWorks implements FabricClientGameTest {
 		cast(level, player, staff, 30, false);
 		check(BlockPos.betweenClosedStream(origin.offset(-2, 0, 0), origin.offset(2, 1, 4))
 			.anyMatch(pos -> level.getBlockState(pos).is(BlockTags.FIRE)), "fire where the bolt met the ground");
+
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, 0, 3), origin.offset(1, 2, 3))) {
+			level.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
+		}
+		cast(level, player, player.getMainHandItem(), 0, false);
+		check(BlockPos.betweenClosedStream(origin.offset(-1, 0, 3), origin.offset(1, 2, 3))
+			.anyMatch(pos -> level.getFluidState(pos).is(FluidTags.WATER)), "ice the bolt struck runs to water");
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, 0, 3), origin.offset(1, 2, 3))) {
+			level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+		}
 
 		int before = Imbuement.charge(player.getMainHandItem());
 		cast(level, player, player.getMainHandItem(), 0, true);
