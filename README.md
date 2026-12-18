@@ -1,5 +1,7 @@
 # Pale Staff
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/pale-staff"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 A staff of pale oak, found where the creaking lives. Craft it with what brews a potion, sugar or blaze powder or a ghast tear, and it carries that potion's effect; point it and use it, and whatever it points at gets it. A fire charge makes it burn, a golden dandelion makes it bloom, and a wind charge, an echo shard, a heart of the sea or an ender pearl each make it something else again.
 
 ## Screenshots
