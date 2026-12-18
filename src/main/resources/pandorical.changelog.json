@@ -5,6 +5,11 @@
 	],
 	"group": "Tools and gear",
 	"versions": {
+		"1.0.14": [
+			"A slim staff: a three-pixel shaft and a few branch tips gripping the socket, where a root ball bulked the head.",
+			"An ice ball, which brews in 26.4, sits in the socket as itself.",
+			"A flame bolt melts the ice it lands on and clears snow, Lingering thaws round about."
+		],
 		"1.0.11": [
 			"The staff casts with an amethyst chime and a whoosh, and a sonic boom lands with a deep ringing thud and its echo, for a Pandorical player, in place of an evoker's spell and a warden's boom."
 		],
