@@ -58,6 +58,13 @@
 							}
 						},
 						{
+							"when": "minecraft:ice_ball",
+							"model": {
+								"type": "minecraft:model",
+								"model": "pale-staff-justfatlard:item/socket/ice_ball"
+							}
+						},
+						{
 							"when": "minecraft:magma_cream",
 							"model": {
 								"type": "minecraft:model",
