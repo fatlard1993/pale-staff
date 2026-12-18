@@ -4,11 +4,9 @@
 
 A staff of pale oak, found where the creaking lives. Craft it with what brews a potion, sugar or blaze powder or a ghast tear, and it carries that potion's effect; point it and use it, and whatever it points at gets it. A fire charge makes it burn, a golden dandelion makes it bloom, and a wind charge, an echo shard, a heart of the sea or an ender pearl each make it something else again.
 
-## Screenshots
-
 ![A moobloom and its calf among flowers a golden dandelion bolt brought up, with five staffs in the hotbar: a golden dandelion in the socket, an empty socket, sugar, a fire charge, and blaze powder, each with its charge bar](bloom.png)
 
-## Finding One
+## Finding one
 
 - **The creaking.** One in twenty creakings drops a staff when a player kills it, and for a creaking bound to a heart, breaking the heart is the kill. Looting on what breaks the heart adds two in a hundred per level.
 - **Pale oak leaves.** One in 2500, from leaves that come down inside a pale garden, broken or decayed. Pale oak grown anywhere else never drops one.
@@ -56,7 +54,7 @@ Each cast spends one charge and one durability, with a second's wait before the 
 
 The staff is also a blunt weapon, a wooden sword's blow at an axe's pace. It is repaired with resin clumps.
 
-### Who It May Touch
+### Who it may touch
 
 The staff answers to what ops have trusted its caster with on Pandorical's trust page. Flame and Storm need fire; a fire staff will not cast for someone without it. Harm lands only where the caster may do harm by hand: another player as PvP allows, both ways round, and somebody else's pet, a villager or a named creature only with that trust. A harmful effect skips them and a helpful one still lands. Flame also sets fire only where the caster could build. A Sonic Boom or Storm trap whose caster is offline goes off on monsters alone.
 
@@ -109,7 +107,7 @@ Bloom reads three tags, so a datapack can change them: `#pale-staff-justfatlard:
 
 ### Pandorical
 
-Pale Staff runs on the server, and Pandorical is required: it delivers the staff, its sockets and charge bar, the moobloom's coat and the names to every client that joins. Everything else is the game's own: the tooltip's effects, the bolt's particles, the clouds and the lightning.
+Pale Staff runs on the server, with [Fabric API](https://modrinth.com/mod/fabric-api), and [Pandorical](https://github.com/fatlard1993/pandorical) is required: it delivers the staff, its sockets and charge bar, the moobloom's coat and the names to every client that joins. Everything else is the game's own: the tooltip's effects, the bolt's particles, the clouds and the lightning.
 
 ### Development
 
