@@ -21,6 +21,7 @@ There is no recipe for the staff itself.
 - Each cast spends one charge and one durability. The bar above the durability bar shows the charge left, in the imbuement's colour.
 - **Its own six enchantments**, which only a staff takes, and the vanilla ones it shares with the crossbow and the mace.
 - It is repaired with resin clumps.
+- With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, the staff can be drawn as a suspect in its **Guess who** game.
 
 ## Learn more
 
