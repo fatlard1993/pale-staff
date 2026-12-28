@@ -88,8 +88,13 @@ public final class StaffWorks implements FabricClientGameTest {
 			// The picture before anything noisier: no portal mist, no advancement toasts.
 			server.runOnServer(s -> showcase(s, connection.getServerPlayer(), origin));
 			server.runCommand("tp @a %d %d %d 0 15".formatted(origin.getX(), origin.getY(), origin.getZ() - 1));
+			// The window itself, not the picture alone: the hotbar is laid out for the window.
+			context.getInput().resizeWindow(1920, 1080);
 			context.waitTicks(30);
+			context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+			context.waitTick();
 			context.takeScreenshot(TestScreenshotOptions.of("bloom").withSize(1920, 1080).disableCounterPrefix());
+			context.getInput().resizeWindow(854, 480);
 			server.runOnServer(s -> s.overworld().getEntitiesOfClass(Cow.class, new AABB(origin).inflate(10)).forEach(Entity::discard));
 			server.runOnServer(s -> meadow(s.overworld(), origin));
 			server.runOnServer(s -> gust(s, connection.getServerPlayer()));

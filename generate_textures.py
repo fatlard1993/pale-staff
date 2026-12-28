@@ -3,8 +3,9 @@
 Draw the staff, its sockets, the charge bar and the icon, and write the item model that picks
 between them.
 
-The staff is pale oak: the shaft is the wood's own greys, the head a crook of branch closing round
-an empty socket, with a bead of resin where the creaking heart's orange would be.
+The staff is a bent branch of pale oak in the wood's own greys: a shaft that thickens to its foot,
+a twig off its elbow, and a tip that has grown round into a crook, open where the socket is, with
+resin run into the crotch of it in the creaking heart's orange.
 
 Imbued, the socket holds what imbued it: the sugar, the blaze powder, the fire charge, the golden
 dandelion. Each is the item's own texture from the game, cropped rather than shrunk: the five-pixel
@@ -13,7 +14,7 @@ the staff's scale. Anything else, a block or an ingredient from another mod, is 
 in the imbuement's colour.
 
 The moobloom, the cow a golden dandelion bolt makes, is the game's own cow repainted. The icon is
-the staff with a golden dandelion set, on darkened pale moss.
+the staff with an orange gem set, on a flat colour, with a dark line round it.
 
 The charge bar sits two pixels above where the game draws durability, the same thirteen pixels
 wide, so the two read as a pair. Its fill is white and tinted with the imbuement's colour; there
@@ -24,6 +25,7 @@ Usage: python3 generate_textures.py [path/to/minecraft-merged.jar]
 import colorsys
 import io
 import json
+import math
 import os
 import pathlib
 import sys
@@ -39,37 +41,31 @@ MODELS = ASSETS / "models/item"
 
 PALETTE = {
 	".": None,
-	"x": (0x30, 0x29, 0x27),  # crevice
 	"o": (0x52, 0x48, 0x45),  # bark in shadow
 	"d": (0x7c, 0x71, 0x6c),  # bark
 	"m": (0x9c, 0x91, 0x8b),  # bark, half lit
 	"l": (0xbd, 0xb3, 0xad),  # pale oak, lit
-	"w": (0xd9, 0xd2, 0xcd),  # highlight
+	"w": (0xe4, 0xde, 0xd9),  # highlight
 	"R": (0xf0, 0x8a, 0x2a),  # resin
-	"g": (0x8c, 0x97, 0x82),  # pale moss, lit
-	"G": (0x6f, 0x79, 0x66),  # pale moss
-	"S": (0x1a, 0x16, 0x15),  # the hollow, deep
-	"s": (0x2a, 0x24, 0x22),  # the hollow, shallower
-	"h": (0x46, 0x3d, 0x3a),  # a root hair across it
 }
 
 STAFF = """
-.........o......
-.........lmlo...
-.........d.SSSo.
-.........xSSSSSl
-.........dSShsSm
-........ldSSShsd
-.......ldR.Ssso.
-......ldo..odol.
-.....ldo....G..o
-....ldo.....g...
-...ldo..........
-..ldo...........
-.ldo............
-ldo.............
-do..............
-o...............
+.........www....
+.......wwlmmll..
+......wlmoo.dml.
+......wmo....odl
+.....wlm......dm
+.....wmo......do
+......lmo....do.
+......wlmo..oo..
+.......wlR......
+...l...lRRo.....
+...dm.wlRo......
+....odlmo.......
+..wwwlmoo.......
+.wlmmdo.........
+.lmdo...........
+.do.............
 """
 
 # The socket's pixels: five across, corners cut. Rows 2 to 6, columns 10 to 14.
@@ -86,6 +82,10 @@ abccb
 """
 
 BAR_LEFT, BAR_WIDTH, BAR_ROW = 2, 13, 11
+
+SLATE, GLOW, GLOW_EDGE = (74, 84, 82, 255), (112, 98, 84, 255), (92, 90, 82, 255)
+INK, EYES = (24, 20, 28, 255), (0xff, 0x96, 0x28)
+ICON_LEFT, ICON_TOP, GLOW_AT = 6, 8, (94, 38)
 
 # What crafts into the staff besides the brewing ingredients, which are read from the game's
 # recipes. A source left off still works: it is set as the plain gem.
@@ -280,22 +280,6 @@ def tinted(image, rgb):
 	return out
 
 
-def socketed(jar, item, tint=(0xff, 0xff, 0xff)):
-	"""The staff as the game draws it with {item} in the socket, for the icon and for looking at."""
-	frame = staff()
-	layers, tints = jar.layers(item)
-	images = [jar.texture(t) for t in layers]
-	u, v = best_window(images, [i < len(tints) for i in range(len(images))])
-	for i, image in enumerate(images):
-		if i < len(tints):
-			image = tinted(image, tint)
-		for dx, dy in SOCKET_MASK:
-			pixel = image.getpixel((u + dx, v + dy))
-			if pixel[3]:
-				frame.putpixel((SOCKET_LEFT + dx, SOCKET_TOP + dy), pixel)
-	return frame
-
-
 def moobloom(cow):
 	"""A cow repainted buttercup: the brown goes yellow, the grey patches cream, the rest stays."""
 	out = cow.copy()
@@ -318,18 +302,25 @@ def moobloom(cow):
 	return out
 
 
-def icon(jar):
-	"""The staff with a golden dandelion set, on the pale moss of the garden floor, darkened so the
-	pale wood stands off it; bark behind bark lost the staff. Filled to the edge, as most of the
-	suite's icons are, so it holds its own in a list of them."""
-	moss = jar.texture_full("minecraft:block/pale_moss_block").crop((0, 0, 16, 16))
-	frame = Image.new("RGBA", (16, 16))
-	for x in range(16):
-		for y in range(16):
-			r, g, b, a = moss.getpixel((x, y))
-			frame.putpixel((x, y), (r * 55 // 100, g * 55 // 100, b * 55 // 100, 255))
-	frame.alpha_composite(socketed(jar, "golden_dandelion"))
-	return frame.resize((128, 128), Image.NEAREST)
+def icon():
+	"""The staff with a gem the orange of a creaking's eyes, large, with a ring of its light behind."""
+	image = Image.new("RGBA", (128, 128), SLATE)
+	for x in range(128):
+		for y in range(128):
+			away = math.hypot(x - GLOW_AT[0], y - GLOW_AT[1])
+			if away < 48:
+				image.putpixel((x, y), GLOW if away < 34 else GLOW_EDGE)
+	held = staff()
+	held.alpha_composite(tinted(gem(), EYES))
+	filled = {(ICON_LEFT + x * 7 + i, ICON_TOP + y * 7 + j): held.getpixel((x, y))
+		for x in range(16) for y in range(16) if held.getpixel((x, y))[3] for i in range(7) for j in range(7)}
+	for x, y in filled:
+		for at in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+			if at not in filled:
+				image.putpixel(at, INK)
+	for at, colour in filled.items():
+		image.putpixel(at, colour)
+	return image
 
 
 def main():
@@ -367,7 +358,7 @@ def main():
 		cases.append({"when": f"minecraft:{item}", "model": socket_model(item, layers, window, tints)})
 	write_json(ASSETS / "items/pale_staff.json", item_model(cases))
 
-	icon(jar).save(ASSETS / "icon.png")
+	icon().save(ASSETS / "icon.png")
 
 
 if __name__ == "__main__":
